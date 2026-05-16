@@ -6,21 +6,27 @@
   <title>Stepple — A pet that grows when you move</title>
   <meta name="description" content="Stepple is the little pet that grows when you move. Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active. Coming soon to the App Store." />
 
-  <!-- Open Graph -->
+  <!-- Open Graph (iMessage, Slack, Discord, LinkedIn, Facebook link previews) -->
   <meta property="og:title" content="Stepple — A pet that grows when you move" />
   <meta property="og:description" content="Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active." />
-  <meta property="og:image" content="https://stepple.fit/assets/icon.png" />
+  <meta property="og:image" content="https://stepple.fit/assets/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stepple app icon — a chubby pixel-art pet on a meadow background." />
   <meta property="og:url" content="https://stepple.fit" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stepple" />
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <!-- Twitter Card — summary_large_image renders the banner full-width -->
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Stepple — A pet that grows when you move" />
   <meta name="twitter:description" content="Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active." />
-  <meta name="twitter:image" content="https://stepple.fit/assets/icon.png" />
+  <meta name="twitter:image" content="https://stepple.fit/assets/social-preview.png" />
 
+  <!-- Favicons & home-screen icons -->
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="apple-touch-icon" href="assets/icon.png" />
+  <meta name="theme-color" content="#F8E5CC" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -242,15 +248,14 @@
         <h2 class="section-title">Private by Default.</h2>
         <p style="color: var(--color-text-muted); margin-bottom: 8px;">
           No account. No sign-up. No ads.
-          By default, your health data is read from Apple Health and stays on your device.
-          Optional social features &mdash; if you turn them on &mdash; let you share what you choose through Apple's CloudKit service with members of leaderboards you join.
+          Stepple reads your activity from Apple Health to power your pet &mdash; that's it.
+          Optional social features such as leaderboards and friends are opt-in: you choose what's shared and can turn them off anytime.
           Anonymous app-usage events (no health data, no pet names) help improve Stepple &mdash; see <a href="processors.html">Processors</a>.
           If you ever need support, you can choose to share encrypted diagnostic logs &mdash; but that's always your call.
         </p>
         <div class="privacy-points">
           <span class="privacy-point">Private by default</span>
           <span class="privacy-point">No accounts</span>
-          <span class="privacy-point">No data sold</span>
           <span class="privacy-point">No ads. Ever.</span>
         </div>
         <a href="privacy.html">Read the full Privacy Policy &rarr;</a>
