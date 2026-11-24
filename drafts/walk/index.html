@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stepple: Walk & Grow a Pet</title><meta name="robots" content="noindex"><link rel="icon" href="../../assets/icon.png"><link rel="stylesheet" href="../core.css">
+<style>
+body{background:#1c2240;overflow-x:clip}
+.scene{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:#8fd3f4}
+.scene i{position:absolute;inset:0;background:center 62%/cover no-repeat;image-rendering:pixelated}
+.scene .d{background-image:url(../../assets/bg/meadow_day.webp)}
+.scene .g{background-image:url(../../assets/bg/meadow_golden.webp);opacity:var(--g,0)}
+.scene .n{background-image:url(../../assets/bg/meadow_night.webp);opacity:var(--n,0)}
+/* walker */
+.walk{position:relative}
+.stage{position:sticky;top:0;height:100svh;pointer-events:none;z-index:1}
+.isle{position:absolute;left:50%;top:64%;width:min(430px,62vw);transform:translate(-50%,-22%)}
+.isle>img{width:100%;image-rendering:pixelated;position:relative}
+.isle .gi,.isle .ni{position:absolute;inset:0}
+.isle .gi{opacity:var(--g,0)}.isle .ni{opacity:var(--n,0)}
+.isle .pet{position:absolute;left:50%;bottom:42%;width:74%;transform:translateX(-50%) translateY(13%)}
+.pet.bob{animation:none}
+.pet .form{position:absolute;inset:auto 0 0 0;opacity:0}.pet .form:first-child{position:relative}
+.pet .form.on{opacity:1}
+.pet.step{transform:translateX(-50%) translateY(11%) rotate(-2deg)}.pet.step.b{transform:translateX(-50%) translateY(11%) rotate(2deg)}
+.flash{position:absolute;left:50%;top:-10%;width:0;height:0}
+.hud{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(520px,calc(100vw - 32px));display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px;padding:8px 16px}
+.hud .nm{font:600 22px/1 var(--display);display:flex;gap:10px;align-items:baseline}.hud .nm small{font:800 12px var(--body);letter-spacing:.08em}
+.hud .st{display:flex;align-items:center;gap:10px}.hud .st img{width:26px}.hud .st b{font:900 28px/1 var(--body);font-variant-numeric:tabular-nums}.hud .st span{color:var(--ink2);font-weight:600}
+.hud .msg{grid-column:1/-1;font-weight:700;font-size:15px;min-height:1.5em}
+.ring{position:relative;width:104px;grid-row:1/4;grid-column:2}.ring canvas{width:100%;image-rendering:pixelated;display:block}.ring b{position:absolute;inset:0;display:grid;place-content:center;font:900 22px var(--body)}
+.hud{transition:opacity .25s}.hud.off{opacity:0}
+.hud .l{display:flex;flex-direction:column;gap:8px}
+.stops{position:relative;z-index:2;margin-top:-100svh;padding-bottom:45svh}
+.stop{height:125svh;display:flex;align-items:center;padding:0 max(24px,calc(50vw - 600px))}
+.stop:first-child{height:100svh;align-items:flex-start;padding-top:max(88px,11svh);justify-content:center;text-align:center}
+.stop.r{justify-content:flex-end}
+.sign{width:min(340px,100%)}.sign h2{font-size:30px;margin-bottom:8px}
+.sign p{font-size:17px}
+h1{font-size:clamp(44px,7vw,92px);color:var(--ink);-webkit-text-stroke:8px #fff;paint-order:stroke fill;letter-spacing:.01em}
+.lead{display:inline-block;font:800 clamp(17px,1.6vw,21px)/1.35 var(--body);margin:14px auto 0;max-width:32em;padding:8px 16px;background:var(--cream);box-shadow:0 0 0 3px #375078}
+.nav{position:fixed;z-index:9;top:16px;left:max(16px,calc(50vw - 600px));right:max(16px,calc(50vw - 600px));display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.nav>*{pointer-events:auto}.nav .btn{min-height:44px;font-size:17px;padding:2px 10px}.brand img{width:26px;height:26px;border-radius:4px}
+.cue{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);color:#fff;font:700 15px var(--body);text-shadow:0 1px 3px #0008}
+/* after the walk */
+.camp{position:relative;z-index:3;padding:0 max(20px,calc(50vw - 560px)) 90px;display:grid;gap:110px;color:#fff;background:linear-gradient(#141a3600,#141a36d9 200px)}
+.camp h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.two p{font-size:19px;max-width:30em}
+.night{border-image-source:url(../../assets/ui/frame_meadow_night.png);color:#fff}
+.night img{image-rendering:auto}
+.pets{display:grid;grid-template-columns:repeat(7,1fr);gap:10px 6px;margin-top:22px}
+.pets li{text-align:center;font:600 18px/1.1 var(--display)}.pets small{display:block;font:700 12.5px/1.2 var(--body);opacity:.85;margin-top:3px}
+.th{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}.th li{font:600 17px/1.2 var(--display)}.th img{width:100%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 4px #0c1026,0 0 0 8px #dbb361;margin-bottom:14px}.th small{font:700 12.5px var(--body);opacity:.85;display:block}
+.foot{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font-weight:700}
+.night .hud .st span,.hud.night .st span{color:#c7d1e8}
+@media (max-width:860px){.two{grid-template-columns:1fr;gap:26px}.pets{grid-template-columns:repeat(3,1fr)}.th{grid-template-columns:repeat(2,1fr)}.camp{gap:80px}
+ .isle{top:53%;width:min(270px,66vw)}.stop,.stop.r{align-items:flex-end;justify-content:center;padding:0 16px 24px;height:130svh}.stop:first-child{padding:86px 16px 0;height:100svh;align-items:flex-start}.lead{font-size:16px}.sign{width:100%;max-width:460px}.sign h2{font-size:25px}.hud{bottom:auto;top:68px;padding:0 6px}.stops{z-index:0}.stage{z-index:1}.hud .msg{font-size:14px;min-height:1.4em}.ring{width:84px}.ring b{font-size:18px}.hud .l{gap:5px}.hud .st b{font-size:24px}
+ h1{-webkit-text-stroke-width:8px}.cue{display:none}}
+</style></head><body>
+<div class="scene" aria-hidden="true"><i class="d"></i><i class="g"></i><i class="n"></i></div>
+<header class="nav"><a class="btn lite brand" href="#"><img src="../../assets/icon.png" alt="">Stepple</a><a class="btn" href="https://apps.apple.com/app/stepple/id6762029862">Get the app</a></header>
+<main>
+<section class="walk" id="walk">
+ <div class="stage" aria-hidden="true">
+  <div class="isle"><img src="../../assets/ui/platform_meadow_day.png" alt=""><img class="gi" src="../../assets/ui/platform_meadow_golden.png" alt=""><img class="ni" src="../../assets/ui/platform_meadow_night.png" alt="">
+   <span class="pet" id="pet"><img class="form on" data-f="baby" src="../../assets/pets/sparkle.webp" alt=""><img class="form" data-f="sick" src="../../assets/pets/sparkle-teen-sick.webp" alt=""><img class="form" data-f="teen" src="../../assets/pets/sparkle-teen.webp" alt=""><img class="form" data-f="adult" src="../../assets/pets/sparkle-adult.webp" alt=""></span></div>
+  <div class="hud card"><div class="l"><div class="nm">Sparkle <small id="stg">BABY</small></div><div class="hearts" id="hearts"></div><div class="st"><img src="../../assets/ui/shoe_icon.webp" alt=""><b id="steps">0</b><span>/ 8,000</span></div></div>
+   <div class="ring"><canvas id="ring" width="44" height="44"></canvas><b id="pct">0%</b></div><div class="msg" id="msg"></div></div>
+ </div>
+ <div class="stops">
+  <div class="stop"><div><h1>Walk more.<br>Grow a pet.</h1><p class="lead">Your daily walk keeps a little pixel pet happy and growing.<br>Scroll to take a walk.</p></div></div>
+  <div class="stop"><div class="sign card"><h2>Hit your goal</h2><p>Pick a step or calorie goal that fits you. Meet it and your pet gains half a heart. Even a short walk counts.</p></div></div>
+  <div class="stop r"><div class="sign card"><h2>Watch it evolve</h2><p>Goal days bring your pet closer to its next form. The first comes after just 7.</p></div></div>
+  <div class="stop"><div class="sign card"><h2>Skip a day?</h2><p>It loses a heart. A healthy pet can ride out a few missed days, so a sick day won’t end it.</p></div></div>
+  <div class="stop r"><div class="sign card"><h2>Use a freeze</h2><p>Every 2 evolutions bank a Streak Freeze, up to 3. Turn it on and it covers a missed day, streak and hearts included.</p></div></div>
+ </div>
+</section>
+<div class="camp">
+ <section><h2><span class="n">14</span> pets to collect</h2><p>Two are free, four unlock by playing, eight come with Stepple+. Every egg hatches in a random color.</p><ul class="pets" id="pets"></ul></section>
+ <section class="two"><div><h2>Race friends. Win medals.</h2><p>Join a friend’s leaderboard and race every week. Joining is free. Hosting needs Stepple+.</p></div><div class="card night" style="justify-self:center;width:min(340px,100%);padding:0"><img src="../../assets/screens/d-ceremony.webp" alt="Weekly medal ceremony" style="height:430px;width:100%;object-fit:cover;object-position:50% 34%"></div></section>
+ <section class="two"><div class="card" style="padding:0"><img src="../../assets/screens/d-garden.webp" alt="The Garden" style="height:460px;width:100%;object-fit:cover;object-position:50% 68%"></div><div><h2>Every pet you raise stays</h2><p>Pets you’re not raising rest in your Garden. Visit anytime, or bring one back.</p></div></section>
+ <section><h2>Pick your theme</h2><p>Meadow is free and follows your time of day. Nine more come with Stepple+.</p><ul class="th" id="th"></ul></section>
+ <section style="text-align:center"><h2>Ready for a walk?</h2><p style="margin-bottom:20px">Free on iPhone and iPad.</p><a class="btn" href="https://apps.apple.com/app/stepple/id6762029862">Get Stepple on the App Store</a></section>
+ <footer class="foot"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/processors">Processors</a><a href="/support">Support</a><span>© 2026 Joey DeGrand</span></footer>
+</div></main>
+<script>
+const P=[["sparkle","Sparkle","Free"],["figgy","Figgy","Free"],["pancakes","Pancakes","14 goal days"],["clinton","Clinton","21 goal days"],["plato","Plato","30-day streak"],["couscous","Couscous","Refer a friend"],["dash","Dash","Stepple+"],["fuzzy","Fuzzy","Stepple+"],["mittens","Mittens","Stepple+"],["squash","Squash","Stepple+"],["koko","Koko","Stepple+"],["pebbles","Pebbles","Stepple+"],["putter","Putter","Stepple+"],["jarvis","Jarvis","Stepple+"]];
+document.getElementById('pets').innerHTML=P.map(p=>`<li><img loading="lazy" src="../../assets/pets/${p[0]}.webp" alt="">${p[1]}<small>${p[2]}</small></li>`).join('');
+const T=[["meadow_day","Meadow"],["checkerboard","Checkerboard"],["lighthouse","Lighthouse"],["forest","Forest"],["bloom","Bloom"],["lilypond","Lily Pond"],["sunset","Sunset"],["thunderclouds","Thunderclouds"],["space","Space"],["clouds","Clouds"]];
+document.getElementById('th').innerHTML=T.map((t,i)=>`<li><img class="pix" loading="lazy" src="../../assets/bg/${t[0]}.webp" alt="">${t[1]}<small>${i?'Stepple+':'Free'}</small></li>`).join('');
+const $=i=>document.getElementById(i),pet=$('pet'),cv=$('ring').getContext('2d');
+function ring(p,c){cv.clearRect(0,0,44,44);for(let y=0;y<44;y++)for(let x=0;x<44;x++){const dx=x-21.5,dy=y-21.5,r=Math.hypot(dx,dy);if(r>21.7||r<15.4)continue;if(r>20.4||r<16.4){cv.fillStyle='#61452b'}else{let a=Math.atan2(dx,-dy)/(2*Math.PI);if(a<0)a+=1;cv.fillStyle=a<=p?c:'#d8c6a0'}cv.fillRect(x,y,1,1)}}
+function hearts(n,M){$('hearts').innerHTML=Array.from({length:M},(_,i)=>`<img src="../../assets/ui/heart-${n>=i+1?'full':n>i?'half':'empty'}.png" alt="">`).join('')}
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let lastF='',lastH='',cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+function tick(){const w=$('walk'),t=Math.max(0,-w.getBoundingClientRect().top)/(w.offsetHeight-innerHeight),u=t*5; // u: 0 hero .. 5 end
+ const tops=[...document.querySelectorAll('.sign')].map(e=>{const r=e.getBoundingClientRect();if(innerWidth<861)e.style.opacity=cl(r.top,innerHeight*.5,innerHeight*.62);return r.top}),k=tops.filter(y=>y<innerHeight*.82).length;
+ let s=Math.round(8240*cl(u,0,1)),h=5,M=6,f='baby',g='BABY',m='Off for a walk.';
+ if(s>=8000){h=5.5;m='Great job today! Sparkle gains half a heart.'}
+ if(k>=2){f='teen';g='TEEN';M=7;h=7;m='Evolved after 7 goal days!'}
+ if(k>=3){f='sick';s=3120;h=2;m='Five missed days in a row.'}
+ if(k>=4){f='adult';g='ADULT';M=8;h=8;s=3120;m='Behind today. Protected by a Streak Freeze.'}
+ document.querySelector('.hud').classList.toggle('off',innerWidth<861&&u<.25);
+ document.querySelector('.hud').classList.toggle('night',k>=4);
+ if(f!==lastF){pet.querySelectorAll('.form').forEach(i=>i.classList.toggle('on',i.dataset.f===f));lastF=f}
+ const k2=h+'/'+M;if(k2!==lastH){hearts(h,M);lastH=k2}
+ $('steps').textContent=s.toLocaleString('en-US');$('stg').textContent=g;$('msg').textContent=m;const p=s/8000;$('pct').textContent=Math.round(p*100)+'%';ring(Math.min(1,p),p>=1?'#2fa35b':'#ee8a35');
+ document.documentElement.style.setProperty('--g',cl(u,1.4,2.4));document.documentElement.style.setProperty('--n',cl(u,3.1,4.3));
+ if(!rm){const k=Math.floor(scrollY/46)%4;pet.classList.toggle('step',k%2==1);pet.classList.toggle('b',k==3)}}
+let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;tick()})}},{passive:true});addEventListener('resize',tick);tick();
+let st;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>pet.classList.remove('step','b'),140)},{passive:true});
+</script></body></html>

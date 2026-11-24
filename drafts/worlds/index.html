@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stepple: Walk & Grow a Pet</title><meta name="robots" content="noindex"><link rel="icon" href="../../assets/icon.png"><link rel="stylesheet" href="../core.css">
+<style>
+:root{--gold2:#ffc46b;--step:18px}
+html{background:#1b1430}body{color:#fff;font-size:19px;font-weight:700}
+h1,h2{font-family:var(--body);font-weight:900;line-height:1.02;letter-spacing:-.02em;text-shadow:0 3px 0 #140c2c66}
+h1 em,h2 em{font-style:normal;color:var(--gold2);display:block}
+.nav{position:absolute;z-index:5;inset:18px max(22px,calc(50vw - 600px)) auto;display:flex;justify-content:space-between;align-items:center;font:900 24px var(--body)}.nav a{text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#241a3d!important;font:900 18px/1 var(--body);padding:17px 26px;border-radius:99px;text-decoration:none}.pill:hover{background:#ffe9c7}
+.nav .pill{padding:12px 18px;font-size:16px}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#3b1d4d}
+.hero video,.hero .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#140c2c00,#140c2ce6)}
+.hero .t{position:absolute;z-index:2;left:0;right:0;bottom:8svh;text-align:center;padding:0 20px}
+.hero h1{font-size:clamp(40px,5.6vw,78px);margin-bottom:22px}.hero h1 em{display:inline}
+.w{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;overflow:hidden;margin-top:-1px}
+.w>i{position:absolute;inset:0;background:center/cover;image-rendering:pixelated}
+.w>i::after{content:"";position:absolute;inset:0;background:rgba(20,12,44,var(--d,.55))}
+/* pixel-stair edge between worlds */
+.w::before{content:"";position:absolute;z-index:3;left:0;right:0;top:-1px;height:calc(var(--step)*3);background:conic-gradient(from 0deg at 25% 33.4%,#0000 75%,var(--c) 0) 0 0/calc(var(--step)*4) 100%;display:none}
+.in{position:relative;z-index:2;width:min(1120px,100%);margin:auto;padding:90px 28px;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.in.rev>.c{order:2}.in.one{grid-template-columns:1fr;text-align:center}
+h2{font-size:clamp(44px,6vw,84px);margin-bottom:18px}
+.c p{font-size:21px;line-height:1.4;max-width:26em;text-shadow:0 1px 8px #140c2c}.one .c p{margin:0 auto}
+.lab{display:inline-block;background:#140c2cd9;border-radius:99px;padding:8px 16px;font:800 16px/1.2 var(--body);margin-top:16px}.lab b{color:#ffcc00}
+.ph{justify-self:center;width:min(330px,78vw);border-radius:46px;padding:9px;background:#1a1626;box-shadow:0 0 0 2px #6c6480,0 30px 60px #0007;overflow:hidden}
+.ph img,.ph video{width:100%;display:block;border-radius:38px;aspect-ratio:1206/2622;object-fit:cover}
+.duo{display:flex;justify-content:center}.duo .ph{width:min(270px,44vw);margin:0 -10px}.duo .ph:first-child{rotate:-4deg}.duo .ph:last-child{rotate:4deg;margin-top:50px}
+.bub{display:grid;grid-template-columns:repeat(7,1fr);gap:22px 14px;margin-top:40px}
+.bub li{font:900 17px/1.15 var(--body);text-shadow:0 1px 6px #140c2c}.bub span{display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff8 0 4%,#fff0 22%),radial-gradient(circle,#140c2c66 52%,#c98be055 70%,#e7b6ff99);box-shadow:inset 0 0 0 2px #f0c9ff88;display:grid;place-items:center;margin-bottom:8px}.bub img{width:76%}.bub small{display:block;font:800 13px var(--body);color:#ffe2b0}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:34px}.sw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;border:4px solid #ffcc00}.sw li:first-child img{border-color:#fff}.sw li{font:900 17px var(--body)}
+.ev{display:flex;align-items:flex-end;justify-content:center;gap:14px}.ev li{text-align:center;font:900 22px/1.2 var(--body)}.ev small{display:block;font-size:14px;color:#ffe2b0}.ev img{width:min(190px,24vw)}
+.foot{background:#1b1430;padding:40px 20px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center;font-size:16px}
+@media (max-width:860px){.in{grid-template-columns:1fr;gap:34px;text-align:center;padding:74px 20px}.in.rev>.c{order:0}.c p{margin:0 auto;font-size:19px}.bub{grid-template-columns:repeat(3,1fr)}.sw{grid-template-columns:repeat(3,1fr);gap:12px}.ph{width:min(280px,74vw)}.hero .t{bottom:6svh}}
+.hero{height:auto;min-height:0;background:linear-gradient(#2a1a3c,#1b1430);padding-bottom:64px}.hero video{position:static;display:block;height:auto;aspect-ratio:3840/1646}.hero::after{display:none}.hero .t{position:static;margin-top:34px}
+.duo{align-items:flex-start}.bub img{filter:none}
+.w,.hero{z-index:var(--z)}.hero{position:relative}.w{margin-top:-48px}
+.w>i{-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 47px) no-repeat,linear-gradient(90deg,#000 75%,#0000 0) 0 calc(100% - 32px)/64px 16px repeat-x,linear-gradient(90deg,#000 50%,#0000 0) 16px calc(100% - 16px)/32px 16px repeat-x,linear-gradient(90deg,#000 25%,#0000 0) 32px 100%/64px 16px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 47px) no-repeat,linear-gradient(90deg,#000 75%,#0000 0) 0 calc(100% - 32px)/64px 16px repeat-x,linear-gradient(90deg,#000 50%,#0000 0) 16px calc(100% - 16px)/32px 16px repeat-x,linear-gradient(90deg,#000 25%,#0000 0) 32px 100%/64px 16px repeat-x}
+.foot{position:relative;margin-top:-48px;padding-top:80px}
+@media (max-width:860px){.hero video{aspect-ratio:3/4}.hero .t{margin-top:20px}}
+</style></head><body>
+<header class="nav"><a href="#">Stepple</a><a class="pill" href="https://apps.apple.com/app/stepple/id6762029862">Get the app</a></header>
+<main>
+<section class="hero"><video autoplay muted loop playsinline poster="../../assets/video/header-sunset.webp" src="../../assets/video/header-sunset.mp4" aria-hidden="true"></video><div class="t"><h1>Walk more. <em>Grow a pet.</em></h1><a class="pill" href="https://apps.apple.com/app/stepple/id6762029862">Get Stepple on the App Store</a></div></section>
+<section class="w" style="--d:.34;margin-top:0"><i style="background-image:url(../../assets/bg/meadow_day.webp)"></i><div class="in"><div class="c"><h2>Your walks <em>keep it happy.</em></h2><p>Hit your step or calorie goal and your pet gains half a heart. Even a short walk counts.</p></div><div class="ph"><img src="../../assets/screens/f-hero.webp" alt="The Pet screen"></div></div></section>
+<section class="w" style="--d:.6"><i style="background-image:url(../../assets/bg/meadow_night.webp)"></i><div class="in one"><div class="c"><h2><em style="display:inline;color:#fff">14 pets</em> <em>to collect.</em></h2><p>Every egg hatches in a random color.</p><span class="lab">2 free · 4 to unlock · 8 with <b>Stepple+</b></span></div><ul class="bub" id="bub"></ul></div></section>
+<section class="w" style="--d:.42"><i style="background-image:url(../../assets/bg/checkerboard.webp)"></i><div class="in one"><div class="c"><h2>Hit your goal. <em>Watch it grow.</em></h2><p>The first evolution comes after just 7 goal days.</p></div><ul class="ev"><li><img src="../../assets/pets/sparkle.webp" alt="">Baby<small>Hatched</small></li><li><img src="../../assets/pets/sparkle-teen.webp" alt="">Teen<small>7 goal days</small></li><li><img src="../../assets/pets/sparkle-adult.webp" alt="">Adult<small>21 goal days</small></li></ul></div></section>
+<section class="w" style="--d:.45"><i style="background-image:url(../../assets/bg/lighthouse.webp)"></i><div class="in rev"><div class="c"><h2>Skip a day? <em>It loses a heart.</em></h2><p>A healthy pet can ride out a few missed days. Every two evolutions bank a Streak Freeze to cover one.</p></div><div class="duo"><div class="ph"><img src="../../assets/screens/d-sick.webp" alt="A sick pet" loading="lazy"></div><div class="ph"><img src="../../assets/screens/v-streak.webp" alt="Streak Freezes" loading="lazy"></div></div></div></section>
+<section class="w" style="--d:.5"><i style="background-image:url(../../assets/bg/bloom.webp)"></i><div class="in"><div class="c"><h2>See it in <em>your world.</em></h2><p>AR Mode puts your pet in front of your camera. Take photos and videos.</p></div><div class="ph"><img src="../../assets/screens/d-ar.webp" alt="AR Mode" loading="lazy"></div></div></section>
+<section class="w" style="--d:.5"><i style="background-image:url(../../assets/bg/lilypond.webp)"></i><div class="in rev"><div class="c"><h2>Race friends. <em>Win medals.</em></h2><p>Join a friend’s leaderboard and race every week.</p><span class="lab">Free to join · <b>Stepple+</b> to host</span></div><div class="ph"><img src="../../assets/screens/d-ceremony.webp" alt="Medal ceremony" loading="lazy"></div></div></section>
+<section class="w" style="--d:.45"><i style="background-image:url(../../assets/bg/forest.webp)"></i><div class="in one"><div class="c"><h2>Pick your <em>theme.</em></h2><span class="lab">Meadow is free · 9 more with <b>Stepple+</b></span></div><ul class="sw" id="sw"></ul></div></section>
+<section class="w" style="--d:.5"><i style="background-image:url(../../assets/bg/clouds.webp)"></i><div class="in"><div class="c"><h2>Every pet you <em>raise stays.</em></h2><p>Pets you’re not raising rest in your Garden. Visit anytime, or bring one back.</p></div><div class="ph"><img src="../../assets/screens/d-garden.webp" alt="The Garden" loading="lazy"></div></div></section>
+<section class="w" style="--d:.5"><i style="background-image:url(../../assets/bg/space.webp)"></i><div class="in one"><div class="c"><h2>Walk more. <em>Grow a pet.</em></h2><p style="margin-bottom:26px">No account. No sign-up. No ads.</p><a class="pill" href="https://apps.apple.com/app/stepple/id6762029862">Get Stepple on the App Store</a></div></div></section>
+</main><footer class="foot"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/processors">Processors</a><a href="/support">Support</a><span>© 2026 Joey DeGrand</span></footer>
+<script>document.querySelectorAll('.hero,.w').forEach((e,i)=>e.style.setProperty('--z',30-i));
+const P=[["sparkle","Sparkle","Free"],["figgy","Figgy","Free"],["pancakes","Pancakes","14 goal days"],["clinton","Clinton","21 goal days"],["plato","Plato","30-day streak"],["couscous","Couscous","Refer a friend"],["dash","Dash","Stepple+"],["fuzzy","Fuzzy","Stepple+"],["mittens","Mittens","Stepple+"],["squash","Squash","Stepple+"],["koko","Koko","Stepple+"],["pebbles","Pebbles","Stepple+"],["putter","Putter","Stepple+"],["jarvis","Jarvis","Stepple+"]];
+bub.innerHTML=P.map(p=>`<li><span><img loading="lazy" src="../../assets/pets/${p[0]}.webp" alt=""></span>${p[1]}<small>${p[2]}</small></li>`).join('');
+const T=[["meadow_day","Meadow"],["checkerboard","Checkerboard"],["lighthouse","Lighthouse"],["forest","Forest"],["bloom","Bloom"],["lilypond","Lily Pond"],["sunset","Sunset"],["thunderclouds","Thunderclouds"],["space","Space"],["clouds","Clouds"]];
+sw.innerHTML=T.map(t=>`<li><img class="pix" loading="lazy" src="../../assets/bg/${t[0]}.webp" alt="">${t[1]}</li>`).join('');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause()});
+</script></body></html>
