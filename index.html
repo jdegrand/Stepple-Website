@@ -2,298 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stepple — A pet that grows when you move</title>
-  <meta name="description" content="Stepple is the little pet that grows when you move. Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active. Coming soon to the App Store." />
-
-  <!-- Open Graph (iMessage, Slack, Discord, LinkedIn, Facebook link previews) -->
-  <meta property="og:title" content="Stepple — A pet that grows when you move" />
-  <meta property="og:description" content="Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Stepple: Walk &amp; Grow a Pet</title>
+  <meta name="description" content="Your daily walk keeps a little pixel pet happy and growing. Hatch 14 pets, race friends for weekly medals and pick your theme. Free on iPhone and iPad." />
+  <link rel="canonical" href="https://stepple.fit/" />
+  <meta property="og:title" content="Stepple: Walk &amp; Grow a Pet" />
+  <meta property="og:description" content="Your daily walk keeps a little pixel pet happy and growing. Hatch 14 pets, race friends for weekly medals and pick your theme. Free on iPhone and iPad." />
   <meta property="og:image" content="https://stepple.fit/assets/social-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Stepple app icon — a chubby pixel-art pet on a meadow background." />
-  <meta property="og:url" content="https://stepple.fit" />
+  <meta property="og:image:alt" content="Stepple’s pixel-art pets floating in bubbles over a sunset." />
+  <meta property="og:url" content="https://stepple.fit/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stepple" />
-
-  <!-- Twitter Card — summary_large_image renders the banner full-width -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Stepple — A pet that grows when you move" />
-  <meta name="twitter:description" content="Hatch an egg, pick a daily goal that fits you, and watch your pet thrive as you stay active." />
-  <meta name="twitter:image" content="https://stepple.fit/assets/social-preview.png" />
-
-  <!-- Favicons & home-screen icons -->
-  <link rel="icon" type="image/png" href="assets/icon.png" />
-  <link rel="apple-touch-icon" href="assets/icon.png" />
-  <meta name="theme-color" content="#DAEAFA" />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="theme-color" content="#84d2f2" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/pixelify.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/themes.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/site.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="back" aria-hidden="true"></div>
+<header class="top"><a class="btn brand" href="#pet"><img src="/assets/favicon.png" alt="" width="26" height="26" />Stepple</a><button class="btn themeb" id="themeb" type="button" aria-expanded="false" aria-controls="themes">Themes</button></header>
+<main id="main">
 
-  <!-- Navigation -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="#" class="nav-brand">
-        <img src="assets/icon.png" alt="Stepple icon" />
-        Stepple
-      </a>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pets">Pets</a></li>
-        <li><a href="#plus">Stepple+</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-      </ul>
+<section class="hero" id="pet" aria-label="Stepple">
+  <h1><span>Walk more.</span> <span>Grow a pet.</span></h1>
+  <div class="stand">
+    <div class="isle">
+      <button class="pet" id="petb" type="button" aria-label="Sparkle"><img class="body" src="/assets/pets/sparkle.webp" alt="" width="512" height="512" /><img class="bl" src="/assets/pets/sparkle-blink.webp" alt="" width="512" height="512" /><img class="egg" src="/assets/ui/egg_icon.webp" alt="" width="180" height="200" /></button>
     </div>
-  </nav>
+    <button class="eggb" id="hatch" type="button"><img src="/assets/ui/egg_icon.webp" alt="" width="180" height="200" /><span class="tag">Hatch a pet</span></button>
+  </div>
+  <div class="plate card"><b id="pname">Sparkle</b><small>BABY</small><div class="hearts" aria-hidden="true"><img src="/assets/ui/heart-full.png" alt="" width="7" height="6" class="pix" /><img src="/assets/ui/heart-full.png" alt="" width="7" height="6" class="pix" /><img src="/assets/ui/heart-full.png" alt="" width="7" height="6" class="pix" /><img src="/assets/ui/heart-full.png" alt="" width="7" height="6" class="pix" /><img src="/assets/ui/heart-full.png" alt="" width="7" height="6" class="pix" /><img src="/assets/ui/heart-half.png" alt="" width="7" height="6" class="pix" /></div></div>
+  <p class="sr" id="say" aria-live="polite"></p>
+  <div class="act"><a class="btn main" href="https://apps.apple.com/app/stepple/id6762029862">Get Stepple on the App Store</a></div>
+  <div class="themes card" id="themes" role="group" aria-label="Pick your theme">
+    <div class="h"><span><b id="tname">Meadow</b> <span class="tag" id="ttag">Free</span></span><button class="btn x" id="themex" type="button">Done</button></div>
+    <div class="sws"><button class="sw" type="button" data-t="" aria-label="Meadow" aria-pressed="true" style="background-image:url(/assets/bg/thumb/meadow_day.webp)"></button><button class="sw" type="button" data-t="checkerboard" aria-label="Checkerboard" aria-pressed="false" style="background-image:url(/assets/bg/thumb/checkerboard.webp)"></button><button class="sw" type="button" data-t="lighthouse" aria-label="Lighthouse" aria-pressed="false" style="background-image:url(/assets/bg/thumb/lighthouse.webp)"></button><button class="sw" type="button" data-t="forest" aria-label="Forest" aria-pressed="false" style="background-image:url(/assets/bg/thumb/forest.webp)"></button><button class="sw" type="button" data-t="bloom" aria-label="Bloom" aria-pressed="false" style="background-image:url(/assets/bg/thumb/bloom.webp)"></button><button class="sw" type="button" data-t="lilypond" aria-label="Lily Pond" aria-pressed="false" style="background-image:url(/assets/bg/thumb/lilypond.webp)"></button><button class="sw" type="button" data-t="sunset" aria-label="Sunset" aria-pressed="false" style="background-image:url(/assets/bg/thumb/sunset.webp)"></button><button class="sw" type="button" data-t="thunderclouds" aria-label="Thunderclouds" aria-pressed="false" style="background-image:url(/assets/bg/thumb/thunderclouds.webp)"></button><button class="sw" type="button" data-t="space" aria-label="Space" aria-pressed="false" style="background-image:url(/assets/bg/thumb/space.webp)"></button><button class="sw" type="button" data-t="clouds" aria-label="Clouds" aria-pressed="false" style="background-image:url(/assets/bg/thumb/clouds.webp)"></button></div>
+  </div>
+</section>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <img src="assets/sparkle.png" alt="Sparkle, a Stepple pet" class="hero-sprite" />
-      <h1>A pet that grows when you move</h1>
-      <p class="subtitle">Your activity. Their lifeline.</p>
-      <a href="https://apps.apple.com/app/stepple/id6762029862" class="cta-button">
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on the App Store
-      </a>
-      <p class="tagline">A walk, a run, a workout — it all counts.</p>
-    </div>
-  </section>
+<section class="sec">
+  <h2>Your walks keep it happy</h2>
+  <p class="sub">Pick a step or calorie goal that fits you. Even a short walk counts.</p>
+  <div class="g2">
+    <div class="card face"><span class="ph"><img src="/assets/pets/sparkle.webp" alt="A thriving Sparkle" width="512" height="512" loading="lazy" /></span><div><h3>Hit your goal</h3><p>Your pet gains half a heart.</p></div></div>
+    <div class="card face"><span class="ph"><img src="/assets/pets/sparkle-sick.webp" alt="A sick Sparkle" width="512" height="512" loading="lazy" /></span><div><h3>Skip a day</h3><p>It loses a heart. A healthy pet can ride out a few missed days.</p></div></div>
+  </div>
+</section>
 
-  <!-- How It Works -->
-  <section class="section" id="how">
-    <div class="container">
-      <h2 class="section-title">How It Works</h2>
-      <p class="section-subtitle">Three steps. No gym required.</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Hatch</h3>
-          <p>Pick a daily goal that fits you and hatch your first egg. It can be as small as a short daily walk.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Move</h3>
-          <p>Walk, run, cycle, lift, dance, swim, hike — whatever moves you. Stepple syncs with Apple Health so every bit of activity counts.</p>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Thrive</h3>
-          <p>Meet your goal and your pet gains hearts. Miss a day and they lose one — keep moving and they recover.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec">
+  <h2>Watch it grow</h2>
+  <p class="sub">Every goal day brings your pet closer to its next form.</p>
+  <div class="card"><ul class="evo">
+    <li><img src="/assets/pets/sparkle.webp" alt="" width="512" height="512" loading="lazy" /><b>Baby</b><small>Hatched</small></li><li><img src="/assets/pets/sparkle-teen.webp" alt="" width="512" height="512" loading="lazy" /><b>Teen</b><small>7 goal days</small></li><li><img src="/assets/pets/sparkle-adult.webp" alt="" width="512" height="512" loading="lazy" /><b>Adult</b><small>21 goal days</small></li><li class="q"><img src="/assets/pets/sparkle-adult.webp" alt="" width="512" height="512" loading="lazy" /><b>Prime</b><small>45 goal days</small></li><li class="q"><img src="/assets/pets/sparkle-adult.webp" alt="" width="512" height="512" loading="lazy" /><b>Elder</b><small>90 goal days</small></li>
+  </ul></div>
+</section>
 
-  <!-- Features -->
-  <section class="section section-alt" id="features">
-    <div class="container">
-      <h2 class="section-title">Built for Anyone Trying to Move More</h2>
-      <p class="section-subtitle">Whether you're taking your first walk in years or training for a marathon.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">&#9829;</div>
-          <h3>Hearts &amp; Evolution</h3>
-          <p>Your pet's health reflects yours. Stick with a pet and they grow through five life stages — Baby, Teen, Adult, Prime, and Elder — with a new look at each stage for most pets. Every stage is earned through consistency.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#128247;</div>
-          <h3>Apple Health Sync</h3>
-          <p>Steps, calories, workouts, sleep, flights climbed, and distance — all read from Apple Health. No manual logging.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#127793;</div>
-          <h3>A Growing Roster</h3>
-          <p>Unique creatures to discover, each with their own look and attitude. Every egg hatches with a randomly rolled color, so no two pets are alike. Some unlock only through dedication.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#128293;</div>
-          <h3>Streaks &amp; Accolades</h3>
-          <p>Track per-pet streaks, global streaks, and tiered accolades across running, cycling, yoga, and more.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#128197;</div>
-          <h3>Your History, At a Glance</h3>
-          <p>A monthly calendar shows each day as a mini activity ring. Tap any day to see exactly what you did — steps, calories, workouts, and flights climbed.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#128241;</div>
-          <h3>Home &amp; Lock Screen Widgets</h3>
-          <p>An animated pet lives on your home screen, and lock screen widgets show today's progress. Watch it react without opening the app.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#127795;</div>
-          <h3>The Garden</h3>
-          <p>Retired pets roam a pixel-art garden that grows with every pet you hatch. Pets whose story has ended rest in a quiet memorial corner, each stone marking their legacy.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#127942;</div>
-          <h3>Leaderboards</h3>
-          <p>Join a leaderboard with the people you want to move with. Compare today's progress, streaks, and lifetime stats — and cheer each other on.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#127873;</div>
-          <h3>Refer a Friend</h3>
-          <p>Share Stepple with a friend and unlock a special pet when they join.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#11088;</div>
-          <h3>Achievements</h3>
-          <p>Global achievements that persist across every pet you raise. Milestones for streaks, evolutions, and dedication.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">&#129504;</div>
-          <h3>Activity Trait</h3>
-          <p>Your pet develops a trait that reflects your dominant workout style — a living fingerprint of your fitness identity.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec">
+  <h2>Off day? Use a freeze</h2>
+  <div class="g2">
+    <div class="card"><ul class="li">
+      <li><img src="/assets/ui/streak_freeze_icon.webp" alt="" width="175" height="200" loading="lazy" /><span><b>Streak Freezes</b>Every 2 evolutions bank one, up to 3. Turn on automatic use and one covers a missed day, so your streak and your pets’ hearts stay safe.</span></li>
+      <li><img src="/assets/ui/fire_icon.webp" alt="" width="175" height="200" loading="lazy" /><span><b>Streaks</b>One for each pet, and one across every pet you raise.</span></li>
+    </ul></div>
+    <div class="card shot fit"><img src="/assets/screens/freezes.webp" alt="Streak Freezes in the app: 3 of 3, with automatic use turned on." width="748" height="499" loading="lazy" /></div>
+  </div>
+</section>
 
-  <!-- Meet the Pets -->
-  <section class="section" id="pets">
-    <div class="container">
-      <h2 class="section-title">Meet the Pets</h2>
-      <p class="section-subtitle">A collection that feels personal. Every egg, a new color.</p>
-      <div class="pets-grid">
-        <div class="pet-card">
-          <img src="assets/sparkle.png" alt="Sparkle" />
-          <h3>Sparkle</h3>
-          <p>A lively spirit radiating warmth and energy. Turns every step into a celebration.</p>
-        </div>
-        <div class="pet-card">
-          <img src="assets/figgy.png" alt="Figgy" />
-          <h3>Figgy</h3>
-          <p>Cheeky, restless, and impossible not to love. Always one step ahead.</p>
-        </div>
-        <div class="pet-card">
-          <img src="assets/dash.png" alt="Dash" />
-          <h3>Dash</h3>
-          <p>Quick on their feet and impossible to catch. Always sprinting toward the next goal.</p>
-        </div>
-        <div class="pet-card">
-          <img src="assets/mittens.png" alt="Mittens" />
-          <h3>Mittens</h3>
-          <p>Sturdy on the outside, sweet on the inside. Charges through every challenge with a smile.</p>
-        </div>
-        <div class="pet-card">
-          <img src="assets/koko.png" alt="Koko" />
-          <h3>Koko</h3>
-          <p>Unhurried and quietly determined. Proves that slow and steady enjoys the race.</p>
-        </div>
-        <div class="pet-card pet-mystery">
-          <div class="pet-mystery-circle">?</div>
-          <h3>...and more to discover</h3>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="garden">
+  <h2>Every pet you raise stays</h2>
+  <p class="sub">Pets you’re not raising rest in your Garden. Visit anytime, or bring one back.</p>
+  <div class="card shot"><picture><source media="(max-width:560px)" srcset="/assets/screens/garden.webp" width="760" height="1018" /><img src="/assets/screens/garden-wide.webp" alt="The Garden, with resting pets among the flowers." width="1300" height="943" loading="lazy" /></picture></div>
+</section>
 
-  <!-- Stepple+ -->
-  <section class="plus-section" id="plus">
-    <div class="container">
-      <div style="text-align:center;">
-        <span class="plus-badge">Stepple+</span>
-        <h2 class="section-title">Make It Yours</h2>
-        <p class="section-subtitle">Unlock the full experience with premium features.</p>
-      </div>
-      <div class="plus-features">
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#128054;</span>
-          <div>
-            <h4>Premium Pets</h4>
-            <p>Exclusive species with unique looks and personalities.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#128062;</span>
-          <div>
-            <h4>Secondary Pet Slot</h4>
-            <p>Grow two pets at once on the same daily goal.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#127912;</span>
-          <div>
-            <h4>Custom Hearts &amp; Colors</h4>
-            <p>Custom heart colors and shapes. Make your pet's health bar truly yours.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#127942;</span>
-          <div>
-            <h4>Create Leaderboards</h4>
-            <p>Host your own private boards and invite friends to join.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#127749;</span>
-          <div>
-            <h4>Premium Themes</h4>
-            <p>Pixel-art themes with matching frames and buttons, plus parallax depth motion.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#10024;</span>
-          <div>
-            <h4>App Icons</h4>
-            <p>Choose from a set of alternate app icons.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#128274;</span>
-          <div>
-            <h4>Live Activity</h4>
-            <p>Your pet on your lock screen and Dynamic Island, with your walks saved to Apple Health.</p>
-          </div>
-        </div>
-        <div class="plus-feature">
-          <span class="plus-feature-icon">&#129370;</span>
-          <div>
-            <h4>Faster Hatching</h4>
-            <p>Hatch every 7 goal days instead of 14, plus a free premium hatch each time you start a subscription.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec" id="compete">
+  <h2>Race friends. Win medals.</h2>
+  <p class="sub">Join a friend’s leaderboard and race every week. Free to join, Stepple+ to host.</p>
+  <div class="g2">
+    <div class="card shot"><img src="/assets/screens/ceremony.webp" alt="The weekly medal ceremony." width="800" height="869" loading="lazy" /></div>
+    <div class="card shot"><img src="/assets/screens/ar.webp" alt="AR Mode: Sparkle standing on a beach." width="800" height="869" loading="lazy" /></div>
+  </div>
+  <p class="sub" style="margin:16px 0 0"><b>AR Mode:</b> see your pet in your world, and take photos and videos.</p>
+</section>
 
-  <!-- Privacy -->
-  <section class="section section-alt" id="privacy">
-    <div class="container">
-      <div class="privacy-callout">
-        <div class="shield">&#128737;</div>
-        <h2 class="section-title">Private by Default.</h2>
-        <p style="color: var(--color-text-muted); margin-bottom: 8px;">
-          No account. No sign-up. No ads.
-          Stepple reads your activity from Apple Health to power your pet &mdash; that's it.
-          Optional social features such as leaderboards and friends are opt-in: you choose what's shared and can turn them off anytime.
-          Anonymous app-usage events (no health data, no pet names) help improve Stepple &mdash; see <a href="processors.html">Processors</a>.
-          If you ever need support, you can choose to share encrypted diagnostic logs &mdash; but that's always your call.
-        </p>
-        <div class="privacy-points">
-          <span class="privacy-point">Private by default</span>
-          <span class="privacy-point">No accounts</span>
-          <span class="privacy-point">No ads. Ever.</span>
-        </div>
-        <a href="privacy.html">Read the full Privacy Policy &rarr;</a>
-      </div>
-    </div>
-  </section>
+<section class="sec">
+  <h2>Always one glance away</h2>
+  <div class="g2 glance">
+    <div class="card"><span class="tag">Free</span><h3>Widgets</h3><p>An animated pet on your home screen, and today’s progress on your lock screen.</p><img src="/assets/screens/widget.webp" alt="The home screen widget." width="700" height="329" loading="lazy" /></div>
+    <div class="card"><span class="tag plus">Stepple+</span><h3>Live Activity</h3><p>Your pet on your lock screen while you walk, with walks saved to Apple Health.</p><img src="/assets/screens/live-activity.webp" alt="The Live Activity on the lock screen." width="700" height="176" loading="lazy" /></div>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-links">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="processors.html">Processors</a>
-        <a href="support.html">Support</a>
-      </div>
-      <p class="footer-copy">&copy; 2026 Joey DeGrand. All rights reserved.</p>
-    </div>
-  </footer>
+<section class="sec" id="collect">
+  <h2><span class="n">14</span> pets to collect</h2>
+  <p class="sub">Two are free and four unlock by playing. Every egg hatches in a random color.</p>
+  <ul class="pets">
+    <li class="card"><img src="/assets/pets/sparkle.webp" alt="" width="512" height="512" loading="lazy" />Sparkle<small>Free</small></li>
+    <li class="card"><img src="/assets/pets/figgy.webp" alt="" width="512" height="512" loading="lazy" />Figgy<small>Free</small></li>
+    <li class="card"><img src="/assets/pets/pancakes.webp" alt="" width="512" height="512" loading="lazy" />Pancakes<small>14 goal days</small></li>
+    <li class="card"><img src="/assets/pets/clinton.webp" alt="" width="512" height="512" loading="lazy" />Clinton<small>21 goal days</small></li>
+    <li class="card"><img src="/assets/pets/plato.webp" alt="" width="512" height="512" loading="lazy" />Plato<small>30-day streak</small></li>
+    <li class="card"><img src="/assets/pets/couscous.webp" alt="" width="512" height="512" loading="lazy" />Couscous<small>Refer a friend</small></li>
+    <li class="card plus"><img src="/assets/pets/dash.webp" alt="" width="512" height="512" loading="lazy" />Dash<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/fuzzy.webp" alt="" width="512" height="512" loading="lazy" />Fuzzy<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/mittens.webp" alt="" width="512" height="512" loading="lazy" />Mittens<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/squash.webp" alt="" width="512" height="512" loading="lazy" />Squash<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/koko.webp" alt="" width="512" height="512" loading="lazy" />Koko<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/pebbles.webp" alt="" width="512" height="512" loading="lazy" />Pebbles<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/putter.webp" alt="" width="512" height="512" loading="lazy" />Putter<small>Stepple+</small></li>
+    <li class="card plus"><img src="/assets/pets/jarvis.webp" alt="" width="512" height="512" loading="lazy" />Jarvis<small>Stepple+</small></li>
+  </ul>
+</section>
 
+<section class="sec" id="plus">
+  <h2>Stepple+</h2>
+  <p class="sub">Optional. $4.99 a month, or $29.99 a year with a free week for new subscribers.</p>
+  <div class="card"><ul class="li plus2">
+      <li><img src="/assets/ui/paywall_pets.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b><span class="n">8</span> premium pets</b>And a free premium hatch when you subscribe.</span></li>
+      <li><img src="/assets/ui/paywall_secondaryPet.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>Two pets at once</b>Both grow on the same daily goal.</span></li>
+      <li><img src="/assets/ui/paywall_fasterHatching.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>Hatch faster</b>Every 7 goal days instead of 14.</span></li>
+      <li><img src="/assets/ui/paywall_backgrounds.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b><span class="n">9</span> premium themes</b>Each with its own frames, buttons and tab bar.</span></li>
+      <li><img src="/assets/ui/paywall_leaderboards.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>Host leaderboards</b>Your friends join free.</span></li>
+      <li><img src="/assets/ui/paywall_liveActivity.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>Live Activity</b>Your pet on your lock screen while you walk.</span></li>
+      <li><img src="/assets/ui/paywall_hearts.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>Custom hearts</b>Pick the shape and color.</span></li>
+      <li><img src="/assets/ui/paywall_andMore.png" alt="" width="40" height="40" class="pix" loading="lazy" /><span><b>App icons</b>Made to match the themes.</span></li>
+  </ul></div>
+</section>
+
+<section class="sec">
+  <div class="card dl"><div class="duo"><img src="/assets/pets/figgy.webp" alt="" width="512" height="512" loading="lazy" /><img src="/assets/pets/sparkle.webp" alt="" width="512" height="512" loading="lazy" /></div><h2>Ready for a walk?</h2><p>Free on iPhone and iPad.</p><a class="btn main" href="https://apps.apple.com/app/stepple/id6762029862">Get Stepple on the App Store</a></div>
+</section>
+
+<section class="sec" id="more">
+  <h2>More</h2>
+  <div class="g2">
+    <div class="card rows"><ul>
+      <li><a href="/support"><span>Support<small>Get help or send feedback</small></span></a></li>
+      <li><a href="/privacy"><span>Privacy Policy<small>What’s stored and what’s shared</small></span></a></li>
+      <li><a href="/terms"><span>Terms of Use<small>Including Stepple+ subscriptions</small></span></a></li>
+      <li><a href="/processors"><span>Processors<small>Services that handle anonymous analytics</small></span></a></li>
+    </ul></div>
+    <div class="card"><h3>Private by default</h3><p>No account. No sign-up. No ads.</p><br /><p>Your health data stays on your device unless you turn on leaderboards, which share stats like steps and goal progress with the boards you join, through Apple’s iCloud.</p></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <nav aria-label="Policies and support"><a href="/support">Support</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Use</a><a href="/processors">Processors</a></nav>
+  <p>&copy; 2026 Joey DeGrand. All rights reserved.</p>
+</footer>
+<nav class="tabs" aria-label="Main">
+  <a href="#pet" aria-current="true"><span class="ic i-pet"></span>Pet</a>
+  <a href="#garden"><span class="ic i-garden"></span>Garden</a>
+  <a href="#compete"><span class="ic i-compete"></span>Compete</a>
+  <a href="#collect"><span class="ic i-collect"></span>Collect</a>
+  <a href="#more"><span class="ic i-more"></span>More</a>
+</nav>
 </body>
 </html>
