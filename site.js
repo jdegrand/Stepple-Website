@@ -7,12 +7,15 @@ document.addEventListener('DOMContentLoaded', function () {
   var root = document.documentElement, meadow = root.dataset.theme;
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var $ = function (id) { return document.getElementById(id); };
+  // The browser's own bar takes the top color of the scene.
+  function tint() { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--top').trim(); }
+  tint();
   if (!$('petb')) return; // the rest is the home page
 
   // Theme picker
   var panel = $('themes'), open = $('themeb');
   function pick(b) {
-    root.dataset.theme = b.dataset.t || meadow;
+    root.dataset.theme = b.dataset.t || meadow; tint();
     document.querySelectorAll('.sw').forEach(function (s) { s.setAttribute('aria-pressed', s === b); });
     $('tname').textContent = b.getAttribute('aria-label');
     $('ttag').textContent = b.dataset.t ? 'Stepple+' : 'Free';
